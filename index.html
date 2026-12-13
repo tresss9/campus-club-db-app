@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Club &amp; Event Management Database</title>
+<style>
+:root{--ink:#123f4f;--ink2:#0b2c38;--amber:#b45309;--bg:#f6f4ef;--card:#fff;--mut:#5b6b75;--line:#d9d6cc}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#1c2a31;line-height:1.5}
+header{background:var(--ink);color:#e8f0f3;padding:36px 20px 30px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header .kick{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#f5b971;font-weight:700}
+h1{font-size:clamp(26px,4.5vw,40px);color:#fff;margin:6px 0 8px;line-height:1.15}
+header p{color:#b9cdd5;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:-24px auto 28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:30px;color:var(--ink);line-height:1.1}
+.stat span{font-size:13px;color:var(--mut)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+nav button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 16px;font-size:15px;cursor:pointer;color:#33454f}
+nav button:hover{border-color:var(--ink)}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-bottom:28px}
+.panel h2{font-size:24px;color:var(--ink)}
+.q{color:var(--mut);margin:4px 0 12px}
+.tags{margin-bottom:14px}
+.tag{display:inline-block;background:#e9e6dc;color:var(--ink);border-radius:20px;padding:2px 12px;font-size:13px;margin:0 6px 6px 0}
+.tag.a{background:#fbe8d3;color:var(--amber)}
+pre,textarea{background:#0f2a35;color:#d7eaf1;border-radius:10px;padding:14px 18px;font:13.5px/1.55 "SF Mono",Menlo,Consolas,monospace;width:100%;overflow-x:auto;border:0}
+pre{white-space:pre}textarea{min-height:130px;resize:vertical}
+pre .k{color:#f5b971;font-weight:600}
+.row{display:flex;gap:12px;align-items:center;margin:14px 0;flex-wrap:wrap}
+button.run{background:var(--amber);color:#fff;border:0;border-radius:8px;padding:9px 22px;font-size:15px;font-weight:600;cursor:pointer}
+button.run:hover{background:#92400e}
+label{font-size:14px;color:var(--mut)}input[type=number]{width:90px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.status{font-size:14px;color:var(--mut)}
+.err{color:#b91c1c;font-size:15px;margin:8px 0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e9e6dc;color:var(--ink)}tr:last-child td{border-bottom:0}
+.empty{padding:18px;color:var(--mut)}
+img{max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+footer{color:var(--mut);font-size:14px;padding:6px 0 40px}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kick">Introduction to Database Systems · Final project</div>
+  <h1>Campus Club &amp; Event Management Database</h1>
+  <p>Who joins which club, which events happen where, and who actually shows up. Pick a question below and run the real SQL against the database.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+  <nav id="nav" aria-label="Queries"></nav>
+  <section class="panel" id="panel"></section>
+
+  <section class="panel">
+    <h2>Database design</h2>
+    <p class="q">9 tables: 5 entities and 4 many-to-many link tables. Tables are in third normal form.</p>
+    <img src="er.png" alt="ER diagram of the nine tables: Student, Club, Venue, EventType, Event, Membership, EventHost, EventVenue, Registration">
+  </section>
+
+  <section class="panel">
+    <h2>About this page</h2>
+    <p class="q">The real project runs on MySQL with Python Flask on localhost. This public copy loads the same tables, sample data and five queries into an in-browser SQL engine (SQLite), so anyone can run them without a server. Differences from the MySQL version: <code>now()</code> is written <code>datetime('now')</code>, and percentages multiply by <code>100.0</code> because SQLite divides integers as integers. Results match the MySQL run on the same data.</p>
+    <p class="q">AI disclosure: Claude Code (Anthropic) was used to review the queries and to build and test this page.</p>
+  </section>
+  <footer>M. Munkh-Orgil · U. Jamiyanpurev · A. Byambasuren</footer>
+</main>
+
+<script src="sql-wasm.js"></script>
+<script>
+const Q=[
+{id:'q1',label:'Club performance',title:'Which clubs draw the most attendees?',tables:['Club','EventHost','Event','Registration'],ops:'JOIN ×3 · GROUP BY · HAVING · COUNT DISTINCT · AVG',
+ note:'A co-hosted event counts for every host club.',
+ sql:`select c.club_id, c.name,
+       count(distinct eh.event_id) as events_hosted,
+       sum(r.attended)             as total_attendees,
+       round(avg(r.rating), 2)     as avg_rating
+from Club c
+     join EventHost    eh on eh.club_id = c.club_id
+     join Event        e  on e.event_id = eh.event_id
+     join Registration r  on r.event_id = e.event_id
+where e.end_time < datetime('now')
+group by c.club_id, c.name
+having sum(r.attended) > 0
+order by total_attendees desc, avg_rating desc`},
+{id:'q2',label:'Inactive members',title:'Who joined 2+ clubs but never attended an event?',tables:['Student','Membership','Registration'],ops:'JOIN · NOT EXISTS subquery · GROUP BY · HAVING',
+ note:'Useful for club outreach: these students signed up but never showed.',
+ sql:`select s.student_id, s.name, s.department,
+       count(*) as clubs_joined
+from Student s
+     join Membership m on m.student_id = s.student_id
+where not exists (select *
+                  from Registration r
+                  where r.student_id = s.student_id
+                    and r.attended = true)
+group by s.student_id, s.name, s.department
+having count(*) >= 2`},
+{id:'q3a',label:'Busiest venues',title:'Which venues are booked the most?',tables:['Venue','EventVenue'],ops:'LEFT JOIN · GROUP BY · COUNT · ORDER BY',
+ note:'LEFT JOIN keeps venues that were never booked.',
+ sql:`select v.venue_id, v.building, v.room,
+       count(ev.event_id) as times_booked
+from Venue v
+     left join EventVenue ev on ev.venue_id = v.venue_id
+group by v.venue_id, v.building, v.room
+order by times_booked desc`},
+{id:'q3b',label:'How full',title:'How full were past events compared to their rooms?',tables:['Event','EventVenue','Venue','Registration'],ops:'JOIN · two aggregate subqueries · LEFT JOIN · COALESCE',
+ note:'Totals are computed in subqueries first, so joining venues and registrations does not repeat rows.',
+ sql:`select e.event_id, e.title, cap.total_capacity,
+       coalesce(att.attendees, 0) as attendees,
+       round(100.0 * coalesce(att.attendees, 0) / cap.total_capacity, 1) as fill_percent
+from Event e
+     join (select ev.event_id, sum(v.capacity) as total_capacity
+           from EventVenue ev
+                join Venue v on v.venue_id = ev.venue_id
+           group by ev.event_id) as cap
+       on cap.event_id = e.event_id
+     left join (select event_id, sum(attended) as attendees
+                from Registration
+                group by event_id) as att
+       on att.event_id = e.event_id
+where e.end_time < datetime('now')
+order by fill_percent desc`},
+{id:'q4',label:'Recommendations',title:'Which upcoming events fit a given student?',tables:['Membership','Registration','Event'],ops:'self-join · JOIN · NOT EXISTS · GROUP BY · COUNT DISTINCT',
+ note:'Counts clubmates already registered for each upcoming event the student has not joined.',
+ params:[{name:'sid',label:'Student ID',def:1}],
+ sql:`select e.event_id, e.title, e.start_time,
+       count(distinct r.student_id) as clubmates_registered
+from Membership mine
+     join Membership   mate on mate.club_id = mine.club_id
+                           and mate.student_id <> mine.student_id
+     join Registration r    on r.student_id = mate.student_id
+     join Event        e    on e.event_id = r.event_id
+where mine.student_id = :sid
+  and e.start_time > datetime('now')
+  and not exists (select *
+                  from Registration x
+                  where x.student_id = :sid
+                    and x.event_id = e.event_id)
+group by e.event_id, e.title, e.start_time
+order by clubmates_registered desc, e.start_time`},
+{id:'q5',label:'No-show rate',title:'Which event types have the highest no-show rate?',tables:['EventType','Event','Registration'],ops:'JOIN ×2 · GROUP BY · SUM · COUNT · ROUND',
+ note:'The sample data is small; read it as a demonstration of the method.',
+ sql:`select t.type_id, t.name,
+       count(*)                   as registrations,
+       sum(r.attended = false)    as no_shows,
+       round(100.0 * sum(r.attended = false) / count(*), 1) as no_show_percent
+from EventType t
+     join Event        e on e.type_id = t.type_id
+     join Registration r on r.event_id = e.event_id
+where e.end_time < datetime('now')
+group by t.type_id, t.name
+order by no_show_percent desc`},
+{id:'try',label:'Try your own',title:'Write your own SELECT',tables:[],ops:'Any read-only query',
+ note:'Runs on an in-browser copy of the database; reloading the page resets it. Tables: Student, Club, Venue, EventType, Event, Membership, EventHost, EventVenue, Registration.',
+ free:true,sql:`select department, count(*) as students
+from Student
+group by department
+order by students desc`}
+];
+
+let db, cur=Q[0];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const KW=/\b(select|from|where|group by|order by|having|join|left join|on|and|not exists|exists|as|desc|asc|distinct|count|sum|avg|round|coalesce)\b/gi;
+const hl=s=>esc(s).replace(KW,'<span class="k">$&</span>');
+
+function run(){
+  const out=$('out'); out.innerHTML='';
+  const sql=cur.free?$('free').value:cur.sql;
+  if(cur.free&&!/^\s*(select|with)\b/i.test(sql)){out.innerHTML='<div class="err">Only SELECT queries are allowed here.</div>';return}
+  const p={};(cur.params||[]).forEach(x=>{const v=$('p_'+x.name).value;p[':'+x.name]=v===''?null:+v});
+  try{
+    const stmt=db.prepare(sql); if(cur.params)stmt.bind(p);
+    const cols=stmt.getColumnNames(),rows=[];while(stmt.step())rows.push(stmt.get());stmt.free();
+    $('status').textContent=rows.length+' row'+(rows.length===1?'':'s');
+    out.innerHTML=rows.length?`<div class="tw"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${v===null?'NULL':esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">No rows returned.</div>';
+  }catch(e){$('status').textContent='';out.innerHTML=`<div class="err">${esc(e.message)}</div>`}
+}
+function show(q){
+  cur=q;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===q.id));
+  location.hash=q.id;
+  $('panel').innerHTML=`<h2>${esc(q.title)}</h2>
+   <div class="tags" style="margin-top:8px">${q.tables.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag a">${esc(q.ops)}</span></div>
+   ${q.free?`<textarea id="free" spellcheck="false" aria-label="SQL query">${esc(q.sql)}</textarea>`:`<pre>${hl(q.sql)}</pre>`}
+   <div class="row">${(q.params||[]).map(x=>`<label>${x.label} <input type="number" id="p_${x.name}" value="${x.def}" min="1"></label>`).join('')}
+   <button class="run" id="runbtn">Run query</button><span class="status" id="status"></span></div>
+   <div id="out"></div><p class="note">${esc(q.note)}</p>`;
+  $('runbtn').onclick=run;
+  document.querySelectorAll('input[type=number]').forEach(i=>i.addEventListener('keydown',e=>e.key==='Enter'&&run()));
+  run();
+}
+initSqlJs({locateFile:f=>f}).then(async SQL=>{
+  db=new SQL.Database(); db.run(await (await fetch('db.sql')).text());
+  const n=t=>db.exec('select count(*) from '+t)[0].values[0][0];
+  $('stats').innerHTML=[['Student','Students'],['Club','Clubs'],['Event','Events'],['Venue','Venues'],['Registration','Registrations']]
+    .map(([t,l])=>`<div class="stat"><b>${n(t)}</b><span>${l}</span></div>`).join('');
+  $('nav').innerHTML=Q.map(q=>`<button data-id="${q.id}">${q.label}</button>`).join('');
+  $('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(Q.find(q=>q.id===b.dataset.id))};
+  show(Q.find(q=>q.id===location.hash.slice(1))||Q[0]);
+}).catch(e=>{$('panel').innerHTML='<div class="err">Could not start the database engine: '+esc(e.message)+'</div>'});
+</script>
+</body>
+</html>
