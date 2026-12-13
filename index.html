@@ -3,76 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campus Club &amp; Event Management Database</title>
+<title>Campusbase · Campus Club &amp; Event Management Database</title>
 <style>
-:root{--ink:#123f4f;--ink2:#0b2c38;--amber:#b45309;--bg:#f6f4ef;--card:#fff;--mut:#5b6b75;--line:#d9d6cc}
-*{box-sizing:border-box;margin:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#1c2a31;line-height:1.5}
-header{background:var(--ink);color:#e8f0f3;padding:36px 20px 30px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header .kick{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#f5b971;font-weight:700}
-h1{font-size:clamp(26px,4.5vw,40px);color:#fff;margin:6px 0 8px;line-height:1.15}
-header p{color:#b9cdd5;max-width:680px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:-24px auto 28px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.stat b{display:block;font-size:30px;color:var(--ink);line-height:1.1}
-.stat span{font-size:13px;color:var(--mut)}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-nav button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 16px;font-size:15px;cursor:pointer;color:#33454f}
-nav button:hover{border-color:var(--ink)}
-nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-bottom:28px}
-.panel h2{font-size:24px;color:var(--ink)}
-.q{color:var(--mut);margin:4px 0 12px}
-.tags{margin-bottom:14px}
-.tag{display:inline-block;background:#e9e6dc;color:var(--ink);border-radius:20px;padding:2px 12px;font-size:13px;margin:0 6px 6px 0}
-.tag.a{background:#fbe8d3;color:var(--amber)}
-pre,textarea{background:#0f2a35;color:#d7eaf1;border-radius:10px;padding:14px 18px;font:13.5px/1.55 "SF Mono",Menlo,Consolas,monospace;width:100%;overflow-x:auto;border:0}
-pre{white-space:pre}textarea{min-height:130px;resize:vertical}
-pre .k{color:#f5b971;font-weight:600}
-.row{display:flex;gap:12px;align-items:center;margin:14px 0;flex-wrap:wrap}
-button.run{background:var(--amber);color:#fff;border:0;border-radius:8px;padding:9px 22px;font-size:15px;font-weight:600;cursor:pointer}
-button.run:hover{background:#92400e}
-label{font-size:14px;color:var(--mut)}input[type=number]{width:90px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px}
-.status{font-size:14px;color:var(--mut)}
-.err{color:#b91c1c;font-size:15px;margin:8px 0}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{background:#e9e6dc;color:var(--ink)}tr:last-child td{border-bottom:0}
-.empty{padding:18px;color:var(--mut)}
-img{max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
-footer{color:var(--mut);font-size:14px;padding:6px 0 40px}
-.note{font-size:14px;color:var(--mut);margin-top:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-@media(max-width:760px){.two{grid-template-columns:1fr}.panel{padding:18px}}
+:root{--sage:#6f9086;--paper:#f4f3ee;--ink:#14231f;--deep:#1d3a34;--deep2:#16302b;--mut:#66756f;--line:#dcdad0;--amber:#e8a35c;--lime:#cfe8a9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--sage);color:var(--ink);padding:22px;-webkit-font-smoothing:antialiased}
+.frame{max-width:1240px;margin:0 auto;background:var(--paper);border-radius:30px;padding:22px 22px 28px;box-shadow:0 30px 80px rgba(10,30,25,.25)}
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.logo i{font-style:normal;font-size:20px}
+.pills{display:flex;gap:2px;background:#e9e8e0;border-radius:40px;padding:5px}
+.pills a{color:#2c3b36;text-decoration:none;font-size:14px;padding:8px 18px;border-radius:30px}
+.pills a:first-child{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pills a:hover{background:#fff}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;border:0;border-radius:40px;padding:6px 6px 6px 20px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit}
+.btn b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);font-size:14px;transition:transform .2s}
+.btn:hover b{transform:rotate(45deg)}
+.btn.light{background:#e9e8e0;color:var(--ink)}.btn.light b{background:var(--ink);color:#fff}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;padding:54px 24px 40px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,84px);line-height:.98;font-weight:500;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;color:#4f7a6c}
+.hero .sub{color:var(--mut);font-size:16px;line-height:1.55;max-width:420px;margin:22px 0 26px}
+.side{display:grid;gap:14px}
+.glass{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.glass h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:12px}
+.mini{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin:9px 0}
+.track{height:12px;background:#ecebe3;border-radius:10px;overflow:hidden}
+.fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#4f7a6c,#86b09f);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.fill.a{background:linear-gradient(90deg,#d98a3d,var(--amber))}
+.mini span:last-child{text-align:right;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi b{display:block;font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.kpi span{font-size:13px;color:var(--mut)}
+/* dark app panel */
+.app{position:relative;background:linear-gradient(160deg,var(--deep),var(--deep2));border-radius:28px;color:#e6efeb;padding:30px;overflow:hidden;margin-top:6px}
+.mark{position:absolute;left:50%;bottom:-.18em;transform:translateX(-50%);font-size:clamp(90px,19vw,250px);font-weight:600;letter-spacing:-.05em;color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;white-space:nowrap;pointer-events:none;user-select:none;line-height:1}
+.app>*:not(.mark){position:relative}
+.apphead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.apphead h2{font-size:clamp(26px,3.6vw,40px);font-weight:500;letter-spacing:-.03em}
+.apphead p{color:#9db5ad;font-size:14px;max-width:380px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:20px}
+.menu{display:flex;flex-direction:column;gap:6px}
+.menu button{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.05);color:#cfe0da;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;font-size:14px;cursor:pointer;font-family:inherit;transition:.15s}
+.menu button span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);font-size:12px;flex:none}
+.menu button:hover{background:rgba(255,255,255,.1)}
+.menu button.on{background:#f4f3ee;color:var(--ink);border-color:#f4f3ee}
+.menu button.on span{background:var(--ink);color:#fff}
+.work{background:rgba(10,25,21,.55);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:22px;backdrop-filter:blur(6px);min-width:0}
+.work h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.chips{margin:10px 0 14px}
+.chip{display:inline-block;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:3px 12px;font-size:12px;margin:0 6px 6px 0;color:#b9d0c8}
+.chip.a{border-color:var(--amber);color:var(--amber)}
+details{margin-bottom:12px}
+summary{cursor:pointer;font-size:13px;color:#9db5ad;list-style:none;padding:4px 0}
+summary::before{content:"</> ";color:var(--amber)}
+pre,textarea{background:#0a1a16;color:#d7eaf1;border-radius:14px;padding:14px 18px;font:13px/1.55 "SF Mono",Menlo,Consolas,monospace;width:100%;overflow-x:auto;border:1px solid rgba(255,255,255,.07);margin-top:8px;display:block}
+textarea{min-height:130px;resize:vertical}
+pre .k{color:var(--amber);font-weight:600}
+.run{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.run label{font-size:13px;color:#9db5ad}
+.run input{width:84px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font-size:15px;margin-left:6px}
+.status{font-size:13px;color:#9db5ad}
+.btn.go{background:var(--lime);color:var(--ink)}.btn.go b{background:var(--ink);color:#fff}
+.tw{overflow-x:auto;border-radius:16px;border:1px solid rgba(255,255,255,.09)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:12px 16px;text-align:left;white-space:nowrap}
+th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8fb0a5;font-weight:600;background:rgba(255,255,255,.05)}
+tbody tr{border-top:1px solid rgba(255,255,255,.07)}tbody tr:hover{background:rgba(255,255,255,.04)}
+.bar{display:flex;align-items:center;gap:10px;min-width:150px}
+.bar i{display:block;height:8px;border-radius:8px;background:linear-gradient(90deg,#7fb39f,var(--lime));flex:none}
+.err{color:#ffb4a8;font-size:14px;margin:8px 0}
+.note{font-size:13px;color:#8fb0a5;margin-top:12px}
+.empty{padding:18px;color:#8fb0a5}
+.built{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:#b9d0c8}
+.built span{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:5px 14px}
+/* sections */
+section.light{padding:56px 24px 12px}
+.light h2{font-size:clamp(28px,4vw,46px);font-weight:500;letter-spacing:-.035em;line-height:1.05;max-width:620px}
+.light>p{color:var(--mut);margin:14px 0 24px;max-width:600px;line-height:1.55}
+.er{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px}.er img{width:100%;display:block;border-radius:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.cards .glass p{font-size:14.5px;color:var(--mut);line-height:1.5}.cards .glass b{font-size:18px;font-weight:500;display:block;margin-bottom:6px;letter-spacing:-.01em}
+footer{padding:30px 24px 6px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:34px 8px 24px}.layout{grid-template-columns:1fr}.menu{flex-direction:row;overflow-x:auto;padding-bottom:4px}.menu button{white-space:nowrap}.cards{grid-template-columns:1fr}.pills{display:none}}
+@media(max-width:560px){body{padding:8px}.frame{border-radius:22px;padding:14px}.app{padding:18px;border-radius:22px}.work{padding:14px}.mini{grid-template-columns:80px 1fr 38px}.btn.top{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="kick">Introduction to Database Systems · Final project</div>
-  <h1>Campus Club &amp; Event Management Database</h1>
-  <p>Who joins which club, which events happen where, and who actually shows up. Pick a question below and run the real SQL against the database.</p>
-</div></header>
+<div class="frame">
+  <div class="nav">
+    <div class="logo"><i>✦</i> Campusbase</div>
+    <nav class="pills"><a href="#home">Home</a><a href="#explore">Queries</a><a href="#design">Design</a><a href="#about">About</a></nav>
+    <a class="btn top" href="#explore">Open the demo <b>↗</b></a>
+  </div>
 
-<main class="wrap">
-  <div class="stats" id="stats"></div>
-  <nav id="nav" aria-label="Queries"></nav>
-  <section class="panel" id="panel"></section>
+  <header class="hero" id="home">
+    <div>
+      <h1>Which clubs <em>really</em> show up?</h1>
+      <p class="sub">One relational database links students, clubs, events and venues, so questions that spreadsheets can't answer become a single SQL query.</p>
+      <a class="btn" href="#explore">Explore queries <b>↗</b></a>
+    </div>
+    <div class="side">
+      <div class="glass"><h4>No-show rate by event type</h4><div id="h5"></div></div>
+      <div class="row2">
+        <div class="glass kpi"><b id="k1">–</b><span>registrations tracked</span></div>
+        <div class="glass kpi"><b id="k2">–</b><span id="k2l">top club by attendees</span></div>
+      </div>
+    </div>
+  </header>
 
-  <section class="panel">
-    <h2>Database design</h2>
-    <p class="q">9 tables: 5 entities and 4 many-to-many link tables. Tables are in third normal form.</p>
-    <img src="er.png" alt="ER diagram of the nine tables: Student, Club, Venue, EventType, Event, Membership, EventHost, EventVenue, Registration">
+  <div class="app" id="explore">
+    <div class="mark" aria-hidden="true">Database</div>
+    <div class="apphead">
+      <h2>Ask the database</h2>
+      <p>Pick a question. The real SQL runs on this page, against the real tables.</p>
+    </div>
+    <div class="layout">
+      <div class="menu" id="nav" role="tablist"></div>
+      <div class="work" id="panel"></div>
+    </div>
+    <div class="built"><span>MySQL</span><span>Python Flask</span><span>SQL</span><span>ER model</span><span>3NF</span></div>
+  </div>
+
+  <section class="light" id="design">
+    <h2>Nine tables, third normal form</h2>
+    <p>Five entities and four many-to-many link tables. Clubs can co-host events, an event can use several venues, and registrations record attendance and ratings.</p>
+    <div class="er"><img src="er.png" alt="ER diagram of the nine tables"></div>
   </section>
 
-  <section class="panel">
+  <section class="light" id="about">
     <h2>About this page</h2>
-    <p class="q">The real project runs on MySQL with Python Flask on localhost. This public copy loads the same tables, sample data and five queries into an in-browser SQL engine (SQLite), so anyone can run them without a server. Differences from the MySQL version: <code>now()</code> is written <code>datetime('now')</code>, and percentages multiply by <code>100.0</code> because SQLite divides integers as integers. Results match the MySQL run on the same data.</p>
-    <p class="q">AI disclosure: Claude Code (Anthropic) was used to review the queries and to build and test this page.</p>
+    <p>The project runs on MySQL with Python Flask on localhost. This public copy loads the same tables, sample data and five queries into an in-browser SQL engine (SQLite), so anyone can run them without a server.</p>
+    <div class="cards">
+      <div class="glass"><b>Same data, same answers</b><p>Results match the MySQL run. Only <code>now()</code> became <code>datetime('now')</code>, and percentages use <code>100.0</code>.</p></div>
+      <div class="glass"><b>Read-only playground</b><p>"Try your own" accepts SELECT queries only and runs on a private in-browser copy.</p></div>
+      <div class="glass"><b>AI disclosure</b><p>Claude Code (Anthropic) was used to review the queries and to build and test this page.</p></div>
+    </div>
   </section>
-  <footer>M. Munkh-Orgil · U. Jamiyanpurev · A. Byambasuren</footer>
-</main>
+  <footer><span>Introduction to Database Systems · Final project</span><span>M. Munkh-Orgil · U. Jamiyanpurev · A. Byambasuren</span></footer>
+</div>
 
 <script src="sql-wasm.js"></script>
 <script>
@@ -166,11 +238,14 @@ group by department
 order by students desc`}
 ];
 
+
+const BAR={q1:'total_attendees',q3a:'times_booked',q3b:'fill_percent',q4:'clubmates_registered',q5:'no_show_percent'};
 let db, cur=Q[0];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const KW=/\b(select|from|where|group by|order by|having|join|left join|on|and|not exists|exists|as|desc|asc|distinct|count|sum|avg|round|coalesce)\b/gi;
 const hl=s=>esc(s).replace(KW,'<span class="k">$&</span>');
+function exec(sql,p){const st=db.prepare(sql);if(p)st.bind(p);const cols=st.getColumnNames(),rows=[];while(st.step())rows.push(st.get());st.free();return{cols,rows}}
 
 function run(){
   const out=$('out'); out.innerHTML='';
@@ -178,34 +253,40 @@ function run(){
   if(cur.free&&!/^\s*(select|with)\b/i.test(sql)){out.innerHTML='<div class="err">Only SELECT queries are allowed here.</div>';return}
   const p={};(cur.params||[]).forEach(x=>{const v=$('p_'+x.name).value;p[':'+x.name]=v===''?null:+v});
   try{
-    const stmt=db.prepare(sql); if(cur.params)stmt.bind(p);
-    const cols=stmt.getColumnNames(),rows=[];while(stmt.step())rows.push(stmt.get());stmt.free();
+    const {cols,rows}=exec(sql,cur.params?p:null);
     $('status').textContent=rows.length+' row'+(rows.length===1?'':'s');
-    out.innerHTML=rows.length?`<div class="tw"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${v===null?'NULL':esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">No rows returned.</div>';
+    const bi=cols.indexOf(BAR[cur.id]); const mx=bi<0?0:Math.max(1,...rows.map(r=>+r[bi]||0));
+    out.innerHTML=rows.length?`<div class="tw"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>i===bi?`<td><div class="bar"><i style="width:${Math.round(110*(+v||0)/mx)}px"></i>${esc(v)}</div></td>`:`<td>${v===null?'NULL':esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">No rows returned.</div>';
   }catch(e){$('status').textContent='';out.innerHTML=`<div class="err">${esc(e.message)}</div>`}
 }
-function show(q){
+function show(q,push){
   cur=q;
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===q.id));
-  location.hash=q.id;
-  $('panel').innerHTML=`<h2>${esc(q.title)}</h2>
-   <div class="tags" style="margin-top:8px">${q.tables.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag a">${esc(q.ops)}</span></div>
-   ${q.free?`<textarea id="free" spellcheck="false" aria-label="SQL query">${esc(q.sql)}</textarea>`:`<pre>${hl(q.sql)}</pre>`}
-   <div class="row">${(q.params||[]).map(x=>`<label>${x.label} <input type="number" id="p_${x.name}" value="${x.def}" min="1"></label>`).join('')}
-   <button class="run" id="runbtn">Run query</button><span class="status" id="status"></span></div>
+  if(push)history.replaceState(null,'','#'+q.id);
+  $('panel').innerHTML=`<h3>${esc(q.title)}</h3>
+   <div class="chips">${q.tables.map(t=>`<span class="chip">${t}</span>`).join('')}<span class="chip a">${esc(q.ops)}</span></div>
+   ${q.free?`<textarea id="free" spellcheck="false" aria-label="SQL query">${esc(q.sql)}</textarea>`:`<details><summary>View the SQL</summary><pre>${hl(q.sql)}</pre></details>`}
+   <div class="run">${(q.params||[]).map(x=>`<label>${x.label}<input type="number" id="p_${x.name}" value="${x.def}" min="1"></label>`).join('')}
+   <button class="btn go" id="runbtn">Run query <b>▶</b></button><span class="status" id="status"></span></div>
    <div id="out"></div><p class="note">${esc(q.note)}</p>`;
   $('runbtn').onclick=run;
-  document.querySelectorAll('input[type=number]').forEach(i=>i.addEventListener('keydown',e=>e.key==='Enter'&&run()));
+  document.querySelectorAll('.run input').forEach(i=>i.addEventListener('keydown',e=>e.key==='Enter'&&run()));
   run();
+}
+function hero(){
+  const r5=exec(Q.find(q=>q.id==='q5').sql).rows, mx=Math.max(1,...r5.map(r=>r[4]));
+  $('h5').innerHTML=r5.map((r,i)=>`<div class="mini"><span>${esc(r[1])}</span><div class="track"><div class="fill${i?'':' a'}" data-w="${r[4]/Math.max(mx,1)*100}"></div></div><span>${r[4]}%</span></div>`).join('');
+  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),60));
+  $('k1').textContent=exec('select count(*) from Registration').rows[0][0];
+  const t=exec(Q.find(q=>q.id==='q1').sql).rows[0];
+  if(t){$('k2').textContent=t[1];$('k2l').textContent='top club · '+t[3]+' attendees'}
 }
 initSqlJs({locateFile:f=>f}).then(async SQL=>{
   db=new SQL.Database(); db.run(await (await fetch('db.sql')).text());
-  const n=t=>db.exec('select count(*) from '+t)[0].values[0][0];
-  $('stats').innerHTML=[['Student','Students'],['Club','Clubs'],['Event','Events'],['Venue','Venues'],['Registration','Registrations']]
-    .map(([t,l])=>`<div class="stat"><b>${n(t)}</b><span>${l}</span></div>`).join('');
-  $('nav').innerHTML=Q.map(q=>`<button data-id="${q.id}">${q.label}</button>`).join('');
-  $('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(Q.find(q=>q.id===b.dataset.id))};
+  $('nav').innerHTML=Q.map((q,i)=>`<button data-id="${q.id}" role="tab"><span>${i+1}</span>${q.label}</button>`).join('');
+  $('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(Q.find(q=>q.id===b.dataset.id),true)};
   show(Q.find(q=>q.id===location.hash.slice(1))||Q[0]);
+  hero();
 }).catch(e=>{$('panel').innerHTML='<div class="err">Could not start the database engine: '+esc(e.message)+'</div>'});
 </script>
 </body>
