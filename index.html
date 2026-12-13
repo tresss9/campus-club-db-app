@@ -2,148 +2,199 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Campusbase · Campus Club &amp; Event Management Database</title>
 <style>
 :root{--sage:#6f9086;--paper:#f4f3ee;--ink:#14231f;--deep:#1d3a34;--deep2:#16302b;--mut:#66756f;--line:#dcdad0;--amber:#e8a35c;--lime:#cfe8a9}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--sage);color:var(--ink);padding:22px;-webkit-font-smoothing:antialiased}
-.frame{max-width:1240px;margin:0 auto;background:var(--paper);border-radius:30px;padding:22px 22px 28px;box-shadow:0 30px 80px rgba(10,30,25,.25)}
+html,body{height:100%}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--sage);color:var(--ink);padding:20px;-webkit-font-smoothing:antialiased;overflow:hidden}
+.frame{height:100%;max-width:1320px;margin:0 auto;background:var(--paper);border-radius:30px;padding:18px 20px 20px;box-shadow:0 30px 80px rgba(10,30,25,.25);display:flex;flex-direction:column;min-height:0}
 /* nav */
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 6px 10px;flex:none}
 .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:18px;letter-spacing:-.01em}
-.logo i{font-style:normal;font-size:20px}
 .pills{display:flex;gap:2px;background:#e9e8e0;border-radius:40px;padding:5px}
-.pills a{color:#2c3b36;text-decoration:none;font-size:14px;padding:8px 18px;border-radius:30px}
-.pills a:first-child{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.pills a:hover{background:#fff}
+.pills button{color:#2c3b36;border:0;background:none;font:inherit;font-size:14px;padding:8px 20px;border-radius:30px;cursor:pointer;transition:.2s}
+.pills button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);font-weight:600}
+.pills button:hover:not(.on){background:rgba(255,255,255,.6)}
 .btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;border:0;border-radius:40px;padding:6px 6px 6px 20px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit}
 .btn b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);font-size:14px;transition:transform .2s}
 .btn:hover b{transform:rotate(45deg)}
-.btn.light{background:#e9e8e0;color:var(--ink)}.btn.light b{background:var(--ink);color:#fff}
-/* hero */
-.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;padding:54px 24px 40px;align-items:center}
-.hero h1{font-size:clamp(40px,6.4vw,84px);line-height:.98;font-weight:500;letter-spacing:-.04em}
-.hero h1 em{font-style:normal;color:#4f7a6c}
-.hero .sub{color:var(--mut);font-size:16px;line-height:1.55;max-width:420px;margin:22px 0 26px}
-.side{display:grid;gap:14px}
-.glass{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px}
-.glass h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:12px}
-.mini{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin:9px 0}
-.track{height:12px;background:#ecebe3;border-radius:10px;overflow:hidden}
+/* windows */
+.stage{position:relative;flex:1;min-height:0}
+.win{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(18px) scale(.985);transition:opacity .45s,transform .45s,visibility .45s;overflow:auto;border-radius:24px}
+.win.on{opacity:1;visibility:visible;transform:none}
+/* 1 home */
+#win-home{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;padding:0 10px;align-items:stretch;overflow:hidden}
+.water{position:absolute;left:-20px;bottom:-30px;width:47%;opacity:.5;mix-blend-mode:multiply;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse at 50% 55%,#000 48%,transparent 74%);mask-image:radial-gradient(ellipse at 50% 55%,#000 48%,transparent 74%)}
+.hero-l{position:relative;display:flex;flex-direction:column;justify-content:flex-start;padding:7vh 0 0 14px}
+.hero-l h1{font-size:clamp(42px,6.2vw,92px);line-height:.96;font-weight:500;letter-spacing:-.045em}
+.hero-l h1 em{font-style:normal;color:#4f7a6c}
+.sub{color:var(--mut);font-size:16px;line-height:1.55;max-width:430px;margin:22px 0 28px}
+.school{margin-top:26px;font-size:13px;color:var(--mut);letter-spacing:.02em}
+.collage{position:relative;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1.1fr 1fr;gap:12px;min-height:0;padding-bottom:6px}
+.collage figure{overflow:hidden;position:relative;background:#cdd9d3}
+.collage img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.collage figure:hover img{transform:scale(1.05)}
+.t1{border-radius:130px 30px 30px 30px}
+.t2{grid-row:1/3;grid-column:2;border-radius:999px 999px 30px 30px}
+.t3{border-radius:30px 30px 30px 130px}
+.glass{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.glass h4{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:8px}
+.float{position:absolute;box-shadow:0 14px 40px rgba(20,35,31,.18)}
+.f1{left:-8px;bottom:18px;width:250px}
+.f2{right:10px;bottom:20px;display:flex;gap:10px}
+.kpi{padding:14px 18px;min-width:128px}
+.kpi b{display:block;font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1.05}
+.kpi span{font-size:12px;color:var(--mut)}
+.mini{display:grid;grid-template-columns:78px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+.track{height:10px;background:#ecebe3;border-radius:10px;overflow:hidden}
 .fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#4f7a6c,#86b09f);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .fill.a{background:linear-gradient(90deg,#d98a3d,var(--amber))}
 .mini span:last-child{text-align:right;font-weight:600}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.kpi b{display:block;font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1}
-.kpi span{font-size:13px;color:var(--mut)}
-/* dark app panel */
-.app{position:relative;background:linear-gradient(160deg,var(--deep),var(--deep2));border-radius:28px;color:#e6efeb;padding:30px;overflow:hidden;margin-top:6px}
-.mark{position:absolute;left:50%;bottom:-.18em;transform:translateX(-50%);font-size:clamp(90px,19vw,250px);font-weight:600;letter-spacing:-.05em;color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;white-space:nowrap;pointer-events:none;user-select:none;line-height:1}
-.app>*:not(.mark){position:relative}
-.apphead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.apphead h2{font-size:clamp(26px,3.6vw,40px);font-weight:500;letter-spacing:-.03em}
+/* 2 queries */
+#win-queries{background:linear-gradient(160deg,rgba(29,58,52,.93),rgba(22,48,43,.96)),url(img/aerial-campus.jpg) center/cover;color:#e6efeb;padding:26px 28px;display:flex;flex-direction:column;overflow:hidden}
+.mark{position:absolute;left:50%;bottom:-.2em;transform:translateX(-50%);font-size:clamp(90px,17vw,240px);font-weight:600;letter-spacing:-.05em;color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;white-space:nowrap;pointer-events:none;user-select:none;line-height:1}
+#win-queries>*:not(.mark){position:relative}
+.apphead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px;flex:none}
+.apphead h2{font-size:clamp(26px,3.4vw,40px);font-weight:500;letter-spacing:-.03em}
 .apphead p{color:#9db5ad;font-size:14px;max-width:380px}
-.layout{display:grid;grid-template-columns:230px 1fr;gap:20px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;flex:1;min-height:0}
 .menu{display:flex;flex-direction:column;gap:6px}
-.menu button{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.05);color:#cfe0da;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;font-size:14px;cursor:pointer;font-family:inherit;transition:.15s}
+.menu button{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.06);color:#cfe0da;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:11px 14px;font-size:14px;cursor:pointer;font-family:inherit;transition:.15s;flex:none}
 .menu button span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);font-size:12px;flex:none}
-.menu button:hover{background:rgba(255,255,255,.1)}
+.menu button:hover{background:rgba(255,255,255,.12)}
 .menu button.on{background:#f4f3ee;color:var(--ink);border-color:#f4f3ee}
 .menu button.on span{background:var(--ink);color:#fff}
-.work{background:rgba(10,25,21,.55);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:22px;backdrop-filter:blur(6px);min-width:0}
-.work h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
-.chips{margin:10px 0 14px}
+.work{background:rgba(8,22,18,.6);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:20px 22px;min-width:0;overflow:auto}
+.work h3{font-size:21px;font-weight:500;letter-spacing:-.02em}
+.chips{margin:10px 0 12px}
 .chip{display:inline-block;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:3px 12px;font-size:12px;margin:0 6px 6px 0;color:#b9d0c8}
 .chip.a{border-color:var(--amber);color:var(--amber)}
-details{margin-bottom:12px}
+details{margin-bottom:8px}
 summary{cursor:pointer;font-size:13px;color:#9db5ad;list-style:none;padding:4px 0}
 summary::before{content:"</> ";color:var(--amber)}
 pre,textarea{background:#0a1a16;color:#d7eaf1;border-radius:14px;padding:14px 18px;font:13px/1.55 "SF Mono",Menlo,Consolas,monospace;width:100%;overflow-x:auto;border:1px solid rgba(255,255,255,.07);margin-top:8px;display:block}
-textarea{min-height:130px;resize:vertical}
+textarea{min-height:120px;resize:vertical}
 pre .k{color:var(--amber);font-weight:600}
-.run{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.run{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0}
 .run label{font-size:13px;color:#9db5ad}
 .run input{width:84px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font-size:15px;margin-left:6px}
 .status{font-size:13px;color:#9db5ad}
 .btn.go{background:var(--lime);color:var(--ink)}.btn.go b{background:var(--ink);color:#fff}
 .tw{overflow-x:auto;border-radius:16px;border:1px solid rgba(255,255,255,.09)}
 table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{padding:12px 16px;text-align:left;white-space:nowrap}
+th,td{padding:11px 16px;text-align:left;white-space:nowrap}
 th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8fb0a5;font-weight:600;background:rgba(255,255,255,.05)}
 tbody tr{border-top:1px solid rgba(255,255,255,.07)}tbody tr:hover{background:rgba(255,255,255,.04)}
 .bar{display:flex;align-items:center;gap:10px;min-width:150px}
 .bar i{display:block;height:8px;border-radius:8px;background:linear-gradient(90deg,#7fb39f,var(--lime));flex:none}
 .err{color:#ffb4a8;font-size:14px;margin:8px 0}
-.note{font-size:13px;color:#8fb0a5;margin-top:12px}
+.note{font-size:13px;color:#8fb0a5;margin-top:10px}
 .empty{padding:18px;color:#8fb0a5}
-.built{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:#b9d0c8}
-.built span{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:5px 14px}
-/* sections */
-section.light{padding:56px 24px 12px}
-.light h2{font-size:clamp(28px,4vw,46px);font-weight:500;letter-spacing:-.035em;line-height:1.05;max-width:620px}
-.light>p{color:var(--mut);margin:14px 0 24px;max-width:600px;line-height:1.55}
-.er{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px}.er img{width:100%;display:block;border-radius:12px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
-.cards .glass p{font-size:14.5px;color:var(--mut);line-height:1.5}.cards .glass b{font-size:18px;font-weight:500;display:block;margin-bottom:6px;letter-spacing:-.01em}
-footer{padding:30px 24px 6px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding:34px 8px 24px}.layout{grid-template-columns:1fr}.menu{flex-direction:row;overflow-x:auto;padding-bottom:4px}.menu button{white-space:nowrap}.cards{grid-template-columns:1fr}.pills{display:none}}
-@media(max-width:560px){body{padding:8px}.frame{border-radius:22px;padding:14px}.app{padding:18px;border-radius:22px}.work{padding:14px}.mini{grid-template-columns:80px 1fr 38px}.btn.top{display:none}}
+/* 3 design */
+#win-design{display:grid;grid-template-columns:.8fr 1.6fr;gap:26px;padding:6px 10px;align-items:center;overflow:auto}
+.big h2,.about h2{font-size:clamp(30px,4.4vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.big p,.about>p{color:var(--mut);margin:16px 0 22px;line-height:1.55;max-width:420px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.facts .glass{padding:14px}.facts b{display:block;font-size:30px;font-weight:500;letter-spacing:-.03em}.facts span{font-size:12px;color:var(--mut)}
+.er{background:#fff;border:1px solid var(--line);border-radius:26px;padding:14px;display:grid;place-items:center;max-height:100%}
+.er img{width:100%;max-height:calc(100dvh - 190px);object-fit:contain;display:block}
+/* 4 campus */
+#win-campus{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;padding:6px 10px;overflow:auto;align-content:center}
+.map{border-radius:26px;overflow:hidden;position:relative;background:#fff;border:1px solid var(--line)}
+.map img{width:100%;display:block}
+.map span{position:absolute;left:14px;bottom:14px;background:var(--ink);color:#fff;border-radius:20px;padding:6px 14px;font-size:12px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.strip img{width:100%;height:clamp(70px,13vh,130px);object-fit:cover;border-radius:18px;display:block}
+.about{display:flex;flex-direction:column;justify-content:center}
+.cards{display:grid;gap:10px}
+.cards .glass b{font-size:16px;font-weight:500;display:block;margin-bottom:4px}.cards .glass p{font-size:14px;color:var(--mut);line-height:1.5}
+.cards .lime{background:var(--lime);border-color:var(--lime)}.cards .lime p{color:#3f5a2e}
+.cards .dk{background:var(--ink);border-color:var(--ink);color:#fff}.cards .dk p{color:#a9bdb6}
+.foot{margin-top:12px;font-size:12.5px;color:var(--mut)}
+/* mobile */
+@media(max-width:900px){
+ body{padding:8px;overflow:hidden}.frame{border-radius:22px;padding:12px}
+ .nav .btn{display:none}
+ .pills{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;box-shadow:0 12px 34px rgba(0,0,0,.25);background:rgba(233,232,224,.95);backdrop-filter:blur(8px)}
+ .pills button{padding:9px 14px;font-size:13px}
+ .win{padding-bottom:84px!important}
+ #win-home,#win-design,#win-campus{grid-template-columns:1fr;overflow:auto}
+ #win-home .hero-l{padding:10px 6px 0}.collage{height:360px}.water{display:none}
+ .f1{width:200px}.f2{display:none}
+ #win-queries{padding:16px}.layout{grid-template-columns:1fr;overflow:auto;display:block}.menu{flex-direction:row;overflow-x:auto;padding-bottom:8px}.menu button{white-space:nowrap}
+ .work{overflow:visible;margin-top:8px}
+ .er img{max-height:none}
+}
 </style>
 </head>
 <body>
 <div class="frame">
   <div class="nav">
-    <div class="logo"><i>✦</i> Campusbase</div>
-    <nav class="pills"><a href="#home">Home</a><a href="#explore">Queries</a><a href="#design">Design</a><a href="#about">About</a></nav>
-    <a class="btn top" href="#explore">Open the demo <b>↗</b></a>
+    <div class="logo">✦ Campusbase</div>
+    <nav class="pills" id="pills">
+      <button data-win="home" class="on">Home</button><button data-win="queries">Queries</button><button data-win="design">Design</button><button data-win="campus">Campus</button>
+    </nav>
+    <button class="btn" data-win="queries">Open the demo <b>↗</b></button>
   </div>
 
-  <header class="hero" id="home">
-    <div>
-      <h1>Which clubs <em>really</em> show up?</h1>
-      <p class="sub">One relational database links students, clubs, events and venues, so questions that spreadsheets can't answer become a single SQL query.</p>
-      <a class="btn" href="#explore">Explore queries <b>↗</b></a>
-    </div>
-    <div class="side">
-      <div class="glass"><h4>No-show rate by event type</h4><div id="h5"></div></div>
-      <div class="row2">
-        <div class="glass kpi"><b id="k1">–</b><span>registrations tracked</span></div>
-        <div class="glass kpi"><b id="k2">–</b><span id="k2l">top club by attendees</span></div>
+  <div class="stage">
+    <!-- 1 HOME -->
+    <section class="win on" id="win-home">
+      <img class="water" src="img/watercolor.jpg" alt="">
+      <div class="hero-l">
+        <h1>Which clubs <em>really</em> show up?</h1>
+        <p class="sub">One relational database links students, clubs, events and venues, so questions spreadsheets can't answer become a single SQL query.</p>
+        <div><button class="btn" data-win="queries">Explore queries <b>↗</b></button></div>
+        
       </div>
-    </div>
-  </header>
+      <div class="collage">
+        <figure class="t1"><img src="img/aerial-dome.jpg" alt="Aerial view of the campus dome building"></figure>
+        <figure class="t2"><img src="img/dome-front.jpg" alt="Campus main building with green dome"></figure>
+        <figure class="t3"><img src="img/glass-sculpture.jpg" alt="Glass museum building and sculpture"></figure>
+        <div class="glass float f1"><h4>No-show rate by event type</h4><div id="h5"></div></div>
+        <div class="f2 float" style="box-shadow:none">
+          <div class="glass kpi float" style="position:static"><b id="k1">–</b><span>registrations</span></div>
+          <div class="glass kpi float" style="position:static"><b id="k2" style="font-size:20px">–</b><span id="k2l">top club</span></div>
+        </div>
+      </div>
+    </section>
 
-  <div class="app" id="explore">
-    <div class="mark" aria-hidden="true">Database</div>
-    <div class="apphead">
-      <h2>Ask the database</h2>
-      <p>Pick a question. The real SQL runs on this page, against the real tables.</p>
-    </div>
-    <div class="layout">
-      <div class="menu" id="nav" role="tablist"></div>
-      <div class="work" id="panel"></div>
-    </div>
-    <div class="built"><span>MySQL</span><span>Python Flask</span><span>SQL</span><span>ER model</span><span>3NF</span></div>
+    <!-- 2 QUERIES -->
+    <section class="win" id="win-queries">
+      <div class="mark" aria-hidden="true">Database</div>
+      <div class="apphead"><h2>Ask the database</h2><p>Pick a question. The real SQL runs on this page, against the real tables.</p></div>
+      <div class="layout"><div class="menu" id="nav"></div><div class="work" id="panel"></div></div>
+    </section>
+
+    <!-- 3 DESIGN -->
+    <section class="win" id="win-design">
+      <div class="big">
+        <h2>Nine tables, third normal form</h2>
+        <p>Five entities and four many-to-many link tables. Clubs can co-host events, an event can use several venues, and registrations record attendance and ratings.</p>
+        <div class="facts"><div class="glass"><b>9</b><span>tables</span></div><div class="glass"><b>4</b><span>many-to-many links</span></div><div class="glass"><b>3NF</b><span>normal form</span></div></div>
+      </div>
+      <div class="er"><img src="er.png" alt="ER diagram of the nine tables"></div>
+    </section>
+
+    <!-- 4 CAMPUS -->
+    <section class="win" id="win-campus">
+      <div>
+        <div class="map"><img src="img/campus-map.jpg" alt="Campus map"><span>Where the events happen</span></div>
+        <div class="strip"><img src="img/museum.jpg" alt="Modern art museum"><img src="img/dome-bloom.jpg" alt="Dome building with flowers"><img src="img/dome-lawn.jpg" alt="Main building and lawn"><img src="img/arcade.jpg" alt="Arcade with palm trees" style="object-position:center 30%"><img src="img/dome-gate.jpg" alt="Main building gate"><img src="img/aerial-campus.jpg" alt="Aerial view of the campus"></div>
+      </div>
+      <div class="about">
+        <h2>Built for campus life</h2>
+        <p>Clubs, events and venues, from the main hall to the museum lawn, in one database.</p>
+        <div class="cards">
+          <div class="glass lime"><b>Same data, same answers</b><p>The project runs on MySQL with Flask. This public copy runs the same tables and queries in an in-browser SQL engine, so it needs no server.</p></div>
+          <div class="glass dk"><b>Read-only playground</b><p>"Try your own" accepts SELECT queries only and runs on a private in-browser copy.</p></div>
+        </div>
+        <div class="foot">M. Munkh-Orgil · U. Jamiyanpurev · A. Byambasuren</div>
+      </div>
+    </section>
   </div>
-
-  <section class="light" id="design">
-    <h2>Nine tables, third normal form</h2>
-    <p>Five entities and four many-to-many link tables. Clubs can co-host events, an event can use several venues, and registrations record attendance and ratings.</p>
-    <div class="er"><img src="er.png" alt="ER diagram of the nine tables"></div>
-  </section>
-
-  <section class="light" id="about">
-    <h2>About this page</h2>
-    <p>The project runs on MySQL with Python Flask on localhost. This public copy loads the same tables, sample data and five queries into an in-browser SQL engine (SQLite), so anyone can run them without a server.</p>
-    <div class="cards">
-      <div class="glass"><b>Same data, same answers</b><p>Results match the MySQL run. Only <code>now()</code> became <code>datetime('now')</code>, and percentages use <code>100.0</code>.</p></div>
-      <div class="glass"><b>Read-only playground</b><p>"Try your own" accepts SELECT queries only and runs on a private in-browser copy.</p></div>
-      <div class="glass"><b>AI disclosure</b><p>Claude Code (Anthropic) was used to review the queries and to build and test this page.</p></div>
-    </div>
-  </section>
-  <footer><span>Introduction to Database Systems · Final project</span><span>M. Munkh-Orgil · U. Jamiyanpurev · A. Byambasuren</span></footer>
 </div>
 
 <script src="sql-wasm.js"></script>
@@ -247,6 +298,18 @@ const KW=/\b(select|from|where|group by|order by|having|join|left join|on|and|no
 const hl=s=>esc(s).replace(KW,'<span class="k">$&</span>');
 function exec(sql,p){const st=db.prepare(sql);if(p)st.bind(p);const cols=st.getColumnNames(),rows=[];while(st.step())rows.push(st.get());st.free();return{cols,rows}}
 
+const WINS=['home','queries','design','campus'];
+function go(w){
+  if(!WINS.includes(w))w='home';
+  document.querySelectorAll('.win').forEach(x=>x.classList.toggle('on',x.id==='win-'+w));
+  document.querySelectorAll('#pills button').forEach(b=>b.classList.toggle('on',b.dataset.win===w));
+  history.replaceState(null,'','#'+w);
+}
+document.querySelectorAll('[data-win]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.win)));
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const i=WINS.findIndex(w=>$('win-'+w).classList.contains('on'));
+  if(e.key==='ArrowRight')go(WINS[Math.min(i+1,3)]);if(e.key==='ArrowLeft')go(WINS[Math.max(i-1,0)])});
+go(location.hash.slice(1));
+
 function run(){
   const out=$('out'); out.innerHTML='';
   const sql=cur.free?$('free').value:cur.sql;
@@ -259,10 +322,9 @@ function run(){
     out.innerHTML=rows.length?`<div class="tw"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>i===bi?`<td><div class="bar"><i style="width:${Math.round(110*(+v||0)/mx)}px"></i>${esc(v)}</div></td>`:`<td>${v===null?'NULL':esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">No rows returned.</div>';
   }catch(e){$('status').textContent='';out.innerHTML=`<div class="err">${esc(e.message)}</div>`}
 }
-function show(q,push){
+function show(q){
   cur=q;
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===q.id));
-  if(push)history.replaceState(null,'','#'+q.id);
   $('panel').innerHTML=`<h3>${esc(q.title)}</h3>
    <div class="chips">${q.tables.map(t=>`<span class="chip">${t}</span>`).join('')}<span class="chip a">${esc(q.ops)}</span></div>
    ${q.free?`<textarea id="free" spellcheck="false" aria-label="SQL query">${esc(q.sql)}</textarea>`:`<details><summary>View the SQL</summary><pre>${hl(q.sql)}</pre></details>`}
@@ -275,18 +337,17 @@ function show(q,push){
 }
 function hero(){
   const r5=exec(Q.find(q=>q.id==='q5').sql).rows, mx=Math.max(1,...r5.map(r=>r[4]));
-  $('h5').innerHTML=r5.map((r,i)=>`<div class="mini"><span>${esc(r[1])}</span><div class="track"><div class="fill${i?'':' a'}" data-w="${r[4]/Math.max(mx,1)*100}"></div></div><span>${r[4]}%</span></div>`).join('');
-  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),60));
+  $('h5').innerHTML=r5.map((r,i)=>`<div class="mini"><span>${esc(r[1])}</span><div class="track"><div class="fill${i?'':' a'}" data-w="${r[4]/mx*100}"></div></div><span>${r[4]}%</span></div>`).join('');
+  setTimeout(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),80);
   $('k1').textContent=exec('select count(*) from Registration').rows[0][0];
   const t=exec(Q.find(q=>q.id==='q1').sql).rows[0];
   if(t){$('k2').textContent=t[1];$('k2l').textContent='top club · '+t[3]+' attendees'}
 }
 initSqlJs({locateFile:f=>f}).then(async SQL=>{
   db=new SQL.Database(); db.run(await (await fetch('db.sql')).text());
-  $('nav').innerHTML=Q.map((q,i)=>`<button data-id="${q.id}" role="tab"><span>${i+1}</span>${q.label}</button>`).join('');
-  $('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(Q.find(q=>q.id===b.dataset.id),true)};
-  show(Q.find(q=>q.id===location.hash.slice(1))||Q[0]);
-  hero();
+  $('nav').innerHTML=Q.map((q,i)=>`<button data-id="${q.id}"><span>${i+1}</span>${q.label}</button>`).join('');
+  $('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(Q.find(q=>q.id===b.dataset.id))};
+  show(Q[0]); hero();
 }).catch(e=>{$('panel').innerHTML='<div class="err">Could not start the database engine: '+esc(e.message)+'</div>'});
 </script>
 </body>
